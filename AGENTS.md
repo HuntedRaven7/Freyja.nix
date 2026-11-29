@@ -6,7 +6,7 @@ Freyja.nix is a dendritic NixOS flake for one host, Muramasa, on nixpkgs unstabl
 
 - `flake.nix` declares the inputs and passes `modules/` to flake-parts and import-tree.
 - `modules/features/` holds one concern per directory. `modules/attrs/` bundles features. `modules/system/` holds base configuration. `modules/hosts/Muramasa/` holds the host preset.
-- `hosts/Muramasa/hardware-configuration.nix` is machine specific. Keep it outside `modules/` because import-tree would load it as a flake module.
+- `hosts/Muramasa/hardware-configuration.nix` is machine specific. Keep it outside `modules/` because import-tree would load it as a flake module. Push the real hardware config to `main` before installing, because the update units build from the remote flake.
 - `flake.lock` is committed. Do not run `nix flake update` unless you also run CI and open a pull request for the result.
 
 ## Rules

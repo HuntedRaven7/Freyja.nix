@@ -27,15 +27,16 @@ From a checkout of this repository, run:
 sudo nixos-rebuild switch --flake .#Muramasa
 ```
 
-The flake is pure. The hardware configuration is committed under `modules/hosts/Muramasa/`, so the command needs no `--impure`.
+The flake is pure. The hardware configuration is committed under `hosts/Muramasa/`, so the command needs no `--impure`.
 
 ## First install
 
 1. Boot the NixOS installer and mount your target filesystems.
 2. Generate the real hardware configuration with `nixos-generate-config --show-hardware-config`.
 3. Replace `hosts/Muramasa/hardware-configuration.nix` with that output. The committed file is an example and does not describe your disks.
-4. Install from your checkout with `nixos-install --flake .#Muramasa`.
-5. Enter the installed system with `nixos-enter` and set the account password with `passwd quinn`.
+4. Commit and push that replacement to `main`. The boot unit and the timer build from `github:HuntedRaven7/Freyja.nix`, so a local-only edit is replaced by the example on the first boot.
+5. Install with `nixos-install --flake github:HuntedRaven7/Freyja.nix#Muramasa`.
+6. Enter the installed system with `nixos-enter` and set the account password with `passwd quinn`.
 
 The repository contains no password and no secrets. Provision the password at install time.
 

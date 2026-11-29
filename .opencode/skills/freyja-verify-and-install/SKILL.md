@@ -17,8 +17,9 @@ Read `AGENTS.md` and `README.md` before starting.
 
 1. Boot the NixOS installer and mount the target filesystems.
 2. Run `nixos-generate-config --show-hardware-config` and replace `hosts/Muramasa/hardware-configuration.nix` with that output. The committed file is an example and does not describe real disks.
-3. Run `nixos-install --flake .#Muramasa` from the checkout.
-4. Run `nixos-enter`, then set the account password with `passwd quinn`. The repo has no password.
+3. Commit and push the real hardware config to `main`. The boot unit and timer build from the remote flake, so a local-only edit is replaced on first boot.
+4. Run `nixos-install --flake github:HuntedRaven7/Freyja.nix#Muramasa`.
+5. Run `nixos-enter`, then set the account password with `passwd quinn`. The repo has no password.
 
 ## Updates on the machine
 
