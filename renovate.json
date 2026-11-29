@@ -4,20 +4,28 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Pin Flatpak apps to the OSTree commit returned by their ref URL",
+      "description": "Pin Flatpak apps to the OSTree commit returned by their remote",
       "managerFilePatterns": ["/modules\\/features\\/flatpak\\/default\\.nix$/"],
       "matchStrings": [
-        "\\n(?<indentation>\\s*)# renovate: datasource=custom\\.flatpak-ref depName=(?<depName>[^\\s]+) registryUrl=(?<registryUrl>https:\\/\\/[^\\s]+)\\n\\s*commit = \"(?<currentDigest>[0-9a-f]{64})\";"
+        "\\n(?<indentation>\\s*)# renovate: datasource=(?<datasource>custom\\.flatpak-[a-z]+) depName=(?<depName>[^\\s]+) packageName=(?<packageName>[^\\s]+)\\n\\s*commit = \"(?<currentDigest>[0-9a-f]{64})\";"
       ],
       "currentValueTemplate": "0",
       "versioningTemplate": "git",
-      "datasourceTemplate": "custom.flatpak-ref",
-      "autoReplaceStringTemplate": "\\n{{{indentation}}}# renovate: datasource=custom.flatpak-ref depName={{{depName}}} registryUrl={{{registryUrl}}}\\n{{{indentation}}}commit = \"{{{newDigest}}}\";"
+      "datasourceTemplate": "{{{datasource}}}",
+      "autoReplaceStringTemplate": "\\n{{{indentation}}}# renovate: datasource={{{datasource}}} depName={{{depName}}} packageName={{{packageName}}}\\n{{{indentation}}}commit = \"{{{newDigest}}}\";"
     }
   ],
   "customDatasources": {
-    "flatpak-ref": {
+    "flatpak-flathub": {
       "format": "plain",
+      "defaultRegistryUrlTemplate": "https://dl.flathub.org/repo/refs/heads/app/{{{packageName}}}/x86_64/stable",
+      "transformTemplates": [
+        "{\"releases\":[{\"version\":\"0\",\"digest\":releases[0].version}]}"
+      ]
+    },
+    "flatpak-flatpark": {
+      "format": "plain",
+      "defaultRegistryUrlTemplate": "https://dl.flatpark.org/refs/heads/app/{{{packageName}}}/x86_64/stable",
       "transformTemplates": [
         "{\"releases\":[{\"version\":\"0\",\"digest\":releases[0].version}]}"
       ]
