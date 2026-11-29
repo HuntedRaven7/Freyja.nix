@@ -19,7 +19,7 @@ Each Nix file exports one `flake.nixosModules.<name>`. `features/` holds one con
 
 ## Change an existing module
 
-Find the single owner of the setting before editing. User identity lives in `modules/system/user/`. NVIDIA lives in `modules/system/drivers/`. Update units live in `modules/system/update/`. Do not duplicate a setting in a feature module.
+Find the single owner of the setting before editing. User identity lives in `modules/system/user/`. NVIDIA lives in `modules/system/drivers/`. Update units live in `modules/system/update/`. Flatpak remotes and packages live in `modules/features/flatpak/`. Do not duplicate a setting in a feature module.
 
 Do not add a password or secret anywhere. Do not add `--upgrade`, `nixos-rebuild boot`, or a reboot to an update unit.
 
