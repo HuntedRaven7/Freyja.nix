@@ -13,6 +13,7 @@ The build workflow builds `nixosConfigurations.Muramasa.config.system.build.topl
 
 - Pin every `uses:` to a 40-character SHA with a version comment. `scripts/check-pinned-actions.mjs` fails on tags.
 - Keep the concurrency group on workflow and ref with `cancel-in-progress: true`. New pushes must cancel older runs.
+- Keep the zizmor step in `check-quality.yml` non-blocking until it stays clean. Do not make it required without a clean run.
 - Use no secrets except `GITHUB_TOKEN`.
 - Keep Trivy exit code at 0 so a finding does not fail the build. Findings go to issues.
 - Finding identity is the pair `VulnerabilityID` and `PkgName`, written in a hidden HTML marker. Reuse the marker to update an issue instead of opening a duplicate.

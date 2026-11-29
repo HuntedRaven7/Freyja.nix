@@ -50,7 +50,7 @@ A weekly workflow opens a pull request to update `flake.lock`. Review and merge 
 | Workflow | Trigger | Job |
 | --- | --- | --- |
 | `build-scan.yml` | push to main, pull request, manual | Build the system, generate a CycloneDX SBOM, scan it with Trivy, report findings as issues |
-| `check-quality.yml` | push to main, pull request, manual | `nix flake check`, `alejandra --check`, pinned action check |
+| `check-quality.yml` | push to main, pull request, manual | `nix flake check`, `alejandra --check`, pinned action check, non-blocking zizmor workflow audit |
 | `flake-update.yml` | weekly, manual | Open a pull request that updates `flake.lock` |
 | `dependency-review.yml` | pull request | Review dependency changes. Non-blocking because the dependency graph API returns 403 for this repository. |
 | `prune-issues.yml` | every 3 days, manual | Close stale security finding issues |
