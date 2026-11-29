@@ -10,6 +10,7 @@
       tailscale
       docker
       lima
+      flatpak
     ];
   };
 }

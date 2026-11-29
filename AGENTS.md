@@ -12,6 +12,7 @@ Freyja.nix is a dendritic NixOS flake for one host, Muramasa, on nixpkgs unstabl
 ## Rules
 
 - Add a feature as `modules/features/<name>/default.nix` with one `flake.nixosModules.<name>` export. Bundle features in `modules/attrs/`. Compose bundles in the host with `with self.nixosModules;`.
+- Flatpaks are declared in `modules/features/flatpak/default.nix`; keep Flathub when adding remotes by using `lib.mkOptionDefault`.
 - Do not add passwords, secrets, or sops. User `quinn` has no password in this repo. Set the password at install time.
 - Keep `nixpkgs.url` on nixos-unstable. Keep `inputs.nixpkgs.follows = "nixpkgs"` on every input that carries nixpkgs.
 - Use `boot.kernelPackages.nvidiaPackages.latest` with `hardware.nvidia.open = true`.
