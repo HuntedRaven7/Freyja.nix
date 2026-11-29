@@ -32,7 +32,7 @@ The flake is pure. The hardware configuration is committed under `modules/hosts/
 1. Boot the NixOS installer and mount your target filesystems.
 2. Generate the real hardware configuration with `nixos-generate-config --show-hardware-config`.
 3. Replace `modules/hosts/Muramasa/hardware-configuration.nix` with that output. The committed file is an example and does not describe your disks.
-4. Install with `nixos-install --flake github:HuntedRaven7/Freyja.nix#Muramasa`.
+4. Install from your checkout with `nixos-install --flake .#Muramasa`.
 5. Enter the installed system with `nixos-enter` and set the account password with `passwd quinn`.
 
 The repository contains no password and no secrets. Provision the password at install time.
