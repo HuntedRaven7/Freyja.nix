@@ -10,7 +10,7 @@
         "\\n(?<indentation>\\s*)# renovate: datasource=(?<datasource>custom\\.flatpak-[a-z]+) depName=(?<depName>[^\\s]+) packageName=(?<packageName>[^\\s]+)\\n\\s*commit = \"(?<currentDigest>[0-9a-f]{64})\";"
       ],
       "currentValueTemplate": "0",
-      "versioningTemplate": "git",
+      "versioningTemplate": "semver-coerced",
       "datasourceTemplate": "{{{datasource}}}",
       "autoReplaceStringTemplate": "\\n{{{indentation}}}# renovate: datasource={{{datasource}}} depName={{{depName}}} packageName={{{packageName}}}\\n{{{indentation}}}commit = \"{{{newDigest}}}\";"
     }
