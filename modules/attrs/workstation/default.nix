@@ -7,6 +7,7 @@
       chromium
       obs
       steam
+      gaming
       tailscale
       docker
       lima
