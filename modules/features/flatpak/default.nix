@@ -21,27 +21,7 @@
           origin = "flathub";
         }
         {
-          appId = "com.spotify.Client";
-          origin = "flathub";
-        }
-        {
-          appId = "org.signal.Signal";
-          origin = "flathub";
-        }
-        {
-          appId = "org.videolan.VLC";
-          origin = "flathub";
-        }
-        {
-          appId = "com.ollama.Ollama";
-          origin = "flatpark";
-        }
-        {
-          appId = "dev.commandline.waveterm";
-          origin = "flatpark";
-        }
-        {
-          appId = "com.genymobile.scrcpy";
+          appId = "com.anthropic.ClaudeDesktop";
           origin = "flatpark";
         }
       ];
