@@ -20,6 +20,7 @@ concurrency:
 jobs:
   build-scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -33,7 +34,9 @@ jobs:
             experimental-features = nix-command flakes
 
       - name: Build NixOS configuration
-        run: nix build .#nixosConfigurations.Muramasa.config.system.build.toplevel --no-link --print-out-paths
+        run: |
+          OUT=$(nix build .#nixosConfigurations.Muramasa.config.system.build.toplevel --no-link --print-out-paths)
+          echo "TOPLEVEL=$OUT" >> "$GITHUB_ENV"
 
       - name: Upload flake lock for bootstrap
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -42,9 +45,7 @@ jobs:
           path: flake.lock
 
       - name: Build SBOM
-        run: |
-          SBOM_DIR=$(nix build .#sboms.nixosConfigurations.Muramasa --no-link --print-out-paths)
-          cp "$SBOM_DIR"/*.cdx.json "$RUNNER_TEMP/sbom.cdx.json"
+        run: nix run nixpkgs#sbomnix -- "$TOPLEVEL" --cdx "$RUNNER_TEMP/sbom.cdx.json" --csv /dev/null --spdx /dev/null
 
       - name: Scan SBOM with Trivy
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0

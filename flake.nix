@@ -21,11 +21,6 @@
 
     import-tree.url = "github:vic/import-tree";
 
-    nix-sbom-helper = {
-      url = "github:cyberus-technology/nix-sbom-helper";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak/?ref=latest";
       inputs.nixpkgs.follows = "nixpkgs";

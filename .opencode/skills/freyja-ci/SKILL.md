@@ -7,7 +7,7 @@ Read `AGENTS.md`, `.github/workflows/build-scan.yml`, and `scripts/report-vulns.
 
 ## Data flow
 
-The build workflow builds `nixosConfigurations.Muramasa.config.system.build.toplevel`, builds `sboms.nixosConfigurations.Muramasa`, copies the CycloneDX file to `$RUNNER_TEMP`, scans it with Trivy, then runs `scripts/report-vulns.mjs`. The built system is never uploaded. Issue reporting runs on push and manual triggers only.
+The build workflow builds `nixosConfigurations.Muramasa.config.system.build.toplevel`, then runs `sbomnix` directly against that store path to write a CycloneDX file to `$RUNNER_TEMP`. It scans that file with Trivy and runs `scripts/report-vulns.mjs`. The built system is never uploaded. Issue reporting runs on push and manual triggers only. Keep the job timeout so a slow SBOM step fails instead of hanging.
 
 ## Rules
 
