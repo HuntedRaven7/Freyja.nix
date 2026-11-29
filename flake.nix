@@ -1,5 +1,5 @@
 {
-  description = "Freyja.nix — dendritic NixOS configuration for Muramasa";
+  description = "Freyja.nix - dendritic NixOS configuration for Muramasa";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

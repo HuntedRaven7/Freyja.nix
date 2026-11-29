@@ -1,2 +1,73 @@
 # Freyja.nix
-A Nix Config the Cloud Native way.
+
+NixOS flake for one machine, Muramasa. The module tree follows the dendritic pattern from [voidarc/nixos](https://git.voidarc.co.uk/voidarc/nixos/src/branch/dendritic/): `features/` holds one concern per directory, `attrs/` bundles features, `system/` holds base configuration, and `hosts/` defines machine presets.
+
+## Layout
+
+```text
+flake.nix
+modules/
+  parts.nix              supported systems
+  sbom.nix               CycloneDX SBOM output for CI
+  features/              one module per application or service
+  attrs/                 bundles of other modules
+  system/                boot, user, drivers, updates
+  hosts/Muramasa/        host preset and hardware configuration
+```
+
+Every module exports `flake.nixosModules.<name>`. The host composes those exports with `with self.nixosModules;`.
+
+## Build and switch
+
+From a checkout of this repository, run:
+
+```sh
+sudo nixos-rebuild switch --flake .#Muramasa
+```
+
+The flake is pure. The hardware configuration is committed under `modules/hosts/Muramasa/`, so the command needs no `--impure`.
+
+## First install
+
+1. Boot the NixOS installer and mount your target filesystems.
+2. Generate the real hardware configuration with `nixos-generate-config --show-hardware-config`.
+3. Replace `modules/hosts/Muramasa/hardware-configuration.nix` with that output. The committed file is an example and does not describe your disks.
+4. Install with `nixos-install --flake github:HuntedRaven7/Freyja.nix#Muramasa`.
+5. Enter the installed system with `nixos-enter` and set the account password with `passwd quinn`.
+
+The repository contains no password and no secrets. Provision the password at install time.
+
+## How updates reach the machine
+
+Muramasa has a boot unit and a systemd timer at 03:00. Both run `nixos-rebuild switch --flake github:HuntedRaven7/Freyja.nix#Muramasa`. Neither unit reboots the machine. They use the committed `flake.lock`, so the machine runs the revision that passed CI.
+
+A weekly workflow opens a pull request to update `flake.lock`. Review and merge that pull request to move the machine to newer inputs.
+
+## CI
+
+| Workflow | Trigger | Job |
+| --- | --- | --- |
+| `build-scan.yml` | push to main, pull request, manual | Build the system, generate a CycloneDX SBOM, scan it with Trivy, report findings as issues |
+| `check-quality.yml` | push to main, pull request, manual | `nix flake check`, `alejandra --check`, pinned action check |
+| `flake-update.yml` | weekly, manual | Open a pull request that updates `flake.lock` |
+| `dependency-review.yml` | pull request | Review dependency changes |
+| `prune-issues.yml` | every 3 days, manual | Close stale security finding issues |
+
+`build-scan.yml` does not upload the built system. It reads the SBOM from a temporary file and scans that file. Issue reports run only on push and manual triggers, so pull requests do not create issues.
+
+## Security report issues
+
+CI uses four labels.
+
+- `security-summary`: the single rolling report for Muramasa. CI updates it in place.
+- `security-finding`: one issue per vulnerability and package pair. CI reopens or updates issues for findings that persist.
+- `security-keep`: add this label to a finding issue to keep it open. Cleanup and auto-close skip labeled issues.
+- `security`: applied to all CI security issues.
+
+`prune-issues.yml` closes `security-finding` issues older than 3 days unless they carry `security-keep`. The rolling summary stays open.
+
+## Included tooling
+
+Ghostty, zsh, Neovim, git, lazygit, Mango WM from the `mangowm` input, the Quickshell package from the `quickshell` input, Waybar, wofi, wlogout, mpv, Chromium, OBS Studio, Steam, Tailscale, Docker, Lima, and the latest NVIDIA production driver with open kernel modules.
+
+Quickshell is installed without a shell config. Add a QML config when you have one.
