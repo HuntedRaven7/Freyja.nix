@@ -3,6 +3,9 @@
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
 
+    # Track the latest mainline kernel available in nixpkgs.
+    boot.kernelPackages = pkgs.linuxPackages_latest;
+
     i18n.defaultLocale = "en_US.UTF-8";
     time.timeZone = "UTC";
 
@@ -11,7 +14,7 @@
 
     nixpkgs.config.allowUnfree = true;
 
-    system.stateVersion = "25.05";
+    system.stateVersion = "26.11";
 
     environment.systemPackages = with pkgs; [
       curl

@@ -11,9 +11,8 @@
 
     programs.mango.enable = true;
 
-    services.displayManager.sddm = {
-      enable = true;
-      wayland.enable = true;
-    };
+    # Text-based login; ly picks up the Mango Wayland session registered by
+    # programs.mango.addLoginEntry.
+    services.displayManager.ly.enable = true;
   };
 }
