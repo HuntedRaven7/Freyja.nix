@@ -73,3 +73,7 @@ CI uses four labels.
 Ghostty, zsh, Neovim, git, lazygit, Mango WM from the `mangowm` input, the Quickshell package from the `quickshell` input, Waybar, wofi, wlogout, mpv, Chromium, OBS Studio, Steam, Tailscale, Docker, Lima, and the latest NVIDIA production driver with open kernel modules.
 
 Quickshell is installed without a shell config. Add a QML config when you have one.
+
+## Agent support
+
+`AGENTS.md` holds repo rules for coding agents. OpenCode project skills live in `.opencode/skills/`: `freyja-nixos-module` for module edits, `freyja-ci` for workflow and issue reporter edits, and `freyja-verify-and-install` for verification and installation.
