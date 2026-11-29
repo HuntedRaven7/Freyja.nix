@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.lima = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.lima ];
+  flake.nixosModules.lima = {pkgs, ...}: {
+    environment.systemPackages = [pkgs.lima];
   };
 }

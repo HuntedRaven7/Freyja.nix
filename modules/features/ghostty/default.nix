@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.ghostty = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.ghostty ];
+  flake.nixosModules.ghostty = {pkgs, ...}: {
+    environment.systemPackages = [pkgs.ghostty];
   };
 }

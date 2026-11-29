@@ -1,5 +1,4 @@
-{ self, ... }:
-{
+{self, ...}: {
   flake.nixosModules.workstation = {
     imports = with self.nixosModules; [
       developer

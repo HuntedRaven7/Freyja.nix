@@ -23,7 +23,8 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
         with:
-          experimental-features: nix-command flakes
+          extra_nix_config: |
+            experimental-features = nix-command flakes
 
       - name: Build NixOS configuration
         run: nix build .#nixosConfigurations.Muramasa.config.system.build.toplevel --no-link --print-out-paths

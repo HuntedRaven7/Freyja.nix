@@ -1,5 +1,4 @@
-{ self, ... }:
-{
+{self, ...}: {
   flake.nixosModules.desktopEnvironment = {
     imports = with self.nixosModules; [
       ghostty

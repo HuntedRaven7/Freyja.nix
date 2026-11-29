@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.nvim = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.neovim ];
+  flake.nixosModules.nvim = {pkgs, ...}: {
+    environment.systemPackages = [pkgs.neovim];
   };
 }

@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.chromium = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.chromium ];
+  flake.nixosModules.chromium = {pkgs, ...}: {
+    environment.systemPackages = [pkgs.chromium];
   };
 }

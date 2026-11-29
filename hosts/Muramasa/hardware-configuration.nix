@@ -2,7 +2,6 @@
 # Replace this file with the output of:
 #   nixos-generate-config --show-hardware-config
 # before the first install. This file is a template, not a detected machine.
-
 {
   boot.initrd.availableKernelModules = [
     "ahci"

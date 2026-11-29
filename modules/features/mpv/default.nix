@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.mpv = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.mpv ];
+  flake.nixosModules.mpv = {pkgs, ...}: {
+    environment.systemPackages = [pkgs.mpv];
   };
 }

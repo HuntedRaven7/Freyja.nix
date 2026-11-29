@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.wlogout = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.wlogout ];
+  flake.nixosModules.wlogout = {pkgs, ...}: {
+    environment.systemPackages = [pkgs.wlogout];
   };
 }
