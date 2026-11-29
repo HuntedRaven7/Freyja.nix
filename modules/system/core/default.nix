@@ -7,12 +7,14 @@
     boot.kernelPackages = pkgs.linuxPackages_latest;
 
     i18n.defaultLocale = "en_US.UTF-8";
-    time.timeZone = "UTC";
+    time.timeZone = "America/Toronto";
 
     nix.settings.experimental-features = ["nix-command" "flakes"];
     nix.settings.trusted-users = ["root" "quinn"];
 
     nixpkgs.config.allowUnfree = true;
+
+    networking.networkmanager.enable = true;
 
     system.stateVersion = "26.11";
 
@@ -23,6 +25,7 @@
       usbutils
       lsof
       vim
+      distrobox
     ];
 
     services.openssh.enable = true;

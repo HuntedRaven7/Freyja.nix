@@ -4,7 +4,7 @@
       developer
       desktopEnvironment
       mpv
-      chromium
+      chrome
       obs
       gaming
       tailscale

@@ -71,7 +71,7 @@ CI uses four labels.
 
 ## Included tooling
 
-Ghostty, zsh, Neovim, git, lazygit, Mango WM from the `mangowm` input, the Quickshell package from the `quickshell` input, Waybar, wofi, wlogout, mpv, Chromium, OBS Studio, Steam, Tailscale, Docker, Lima, Flatpak via the `nix-flatpak` input with the Flathub and FlatPark remotes, and the latest NVIDIA production driver with open kernel modules.
+Ghostty, bash with Starship, Neovim, git, lazygit, Mango WM from the `mangowm` input, the Quickshell package from the `quickshell` input, Waybar, wofi, wlogout, mpv, Google Chrome, OBS Studio, Steam, Tailscale, Docker, Lima, Flatpak via the `nix-flatpak` input with the Flathub and FlatPark remotes, and the latest NVIDIA production driver with open kernel modules.
 
 The gaming profile in `modules/attrs/gaming/default.nix` adds a Gamescope session, MangoHud, vkBasalt, Protontricks, SteamCMD, Wine with Winetricks, StreamController, and Steam controller support. It also opens the firewall for Steam remote play and LAN game transfers.
 
