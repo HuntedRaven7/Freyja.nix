@@ -1,0 +1,59 @@
+# Build the NixOS config, generate a CycloneDX SBOM, and report findings as issues.
+name: Build and scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Build NixOS configuration
+        run: |
+          OUT=$(nix build .#nixosConfigurations.Muramasa.config.system.build.toplevel --no-link --print-out-paths)
+          echo "TOPLEVEL=$OUT" >> "$GITHUB_ENV"
+
+      - name: Build SBOM
+        run: nix run nixpkgs#sbomnix -- "$TOPLEVEL" --cdx "$RUNNER_TEMP/sbom.cdx.json" --csv /dev/null --spdx /dev/null
+
+      - name: Scan SBOM with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: sbom
+          scan-ref: ${{ runner.temp }}/sbom.cdx.json
+          format: json
+          output: trivy-results.json
+          exit-code: 0
+          ignore-unfixed: false
+          severity: CRITICAL,HIGH,MEDIUM,LOW
+
+      - name: Report vulnerabilities
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/report-vulns.mjs trivy-results.json
