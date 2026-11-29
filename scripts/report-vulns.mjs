@@ -239,7 +239,8 @@ async function closeStaleFindings(findingIssues, findings) {
 
     const match = issue.body && issue.body.match(/<!-- freyja-security-finding:[^>]+ -->/);
     const marker = match ? match[0] : null;
-    if (marker && currentMarkers.has(marker)) continue;
+    if (!marker) continue;
+    if (currentMarkers.has(marker)) continue;
 
     await api(`/repos/${repo}/issues/${issue.number}/comments`, {
       method: 'POST',
