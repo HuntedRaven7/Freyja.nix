@@ -44,7 +44,7 @@ The repository contains no password and no secrets. Provision the password at in
 
 Muramasa has a boot unit and a systemd timer at 03:00. Both run `nixos-rebuild switch --flake github:HuntedRaven7/Freyja.nix#Muramasa`. Neither unit reboots the machine. They use the committed `flake.lock`, so the machine runs the revision that passed CI.
 
-A weekly workflow opens a pull request to update `flake.lock`. Review and merge that pull request to move the machine to newer inputs.
+A weekly workflow opens a pull request to update `flake.lock`. Renovate opens pull requests for Flatpak pins and workflow actions. Review and merge those pull requests to move the machine to newer inputs.
 
 ## CI
 
@@ -75,7 +75,7 @@ Ghostty, zsh, Neovim, git, lazygit, Mango WM from the `mangowm` input, the Quick
 
 The gaming profile in `modules/attrs/gaming/default.nix` adds a Gamescope session, MangoHud, vkBasalt, Protontricks, SteamCMD, Wine with Winetricks, StreamController, and Steam controller support. It also opens the firewall for Steam remote play and LAN game transfers.
 
-Flatpak remotes and packages are declared in `modules/features/flatpak/default.nix`. FlatPark is a community remote used alongside Flathub. Flatpak applications live outside the Nix store, so they are not in the CycloneDX SBOM that Trivy scans. `nix-flatpak` updates them weekly from their remotes. To pin a Flatpak to a CI-verified revision, add a `commit` value to its entry in that module.
+Flatpak remotes and packages are declared in `modules/features/flatpak/default.nix`. FlatPark is a community remote used alongside Flathub. Each app is pinned to an OSTree commit. `renovate.json` defines a custom manager that reads the ref URL beside each pin and opens a pull request when the remote commit changes. `nix-flatpak` does not auto-update pinned commits. Flatpak applications live outside the Nix store, so they are not in the CycloneDX SBOM that Trivy scans.
 
 Quickshell is installed without a shell config. Add a QML config when you have one.
 
