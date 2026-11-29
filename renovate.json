@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Pin Flatpak apps to the OSTree commit returned by their ref URL",
+      "managerFilePatterns": ["/modules\\/features\\/flatpak\\/default\\.nix$/"],
+      "matchStrings": [
+        "\\n(?<indentation>\\s*)# renovate: datasource=custom\\.flatpak-ref depName=(?<depName>[^\\s]+) registryUrl=(?<registryUrl>https:\\/\\/[^\\s]+)\\n\\s*commit = \"(?<currentDigest>[0-9a-f]{64})\";"
+      ],
+      "currentValueTemplate": "0",
+      "versioningTemplate": "git",
+      "datasourceTemplate": "custom.flatpak-ref",
+      "autoReplaceStringTemplate": "\\n{{{indentation}}}# renovate: datasource=custom.flatpak-ref depName={{{depName}}} registryUrl={{{registryUrl}}}\\n{{{indentation}}}commit = \"{{{newDigest}}}\";"
+    }
+  ],
+  "customDatasources": {
+    "flatpak-ref": {
+      "format": "plain",
+      "transformTemplates": [
+        "{\"releases\":[{\"version\":\"0\",\"digest\":releases[0].version}]}"
+      ]
+    }
+  }
+}
