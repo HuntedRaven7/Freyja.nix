@@ -52,7 +52,7 @@ A weekly workflow opens a pull request to update `flake.lock`. Review and merge 
 | `build-scan.yml` | push to main, pull request, manual | Build the system, generate a CycloneDX SBOM, scan it with Trivy, report findings as issues |
 | `check-quality.yml` | push to main, pull request, manual | `nix flake check`, `alejandra --check`, pinned action check |
 | `flake-update.yml` | weekly, manual | Open a pull request that updates `flake.lock` |
-| `dependency-review.yml` | pull request | Review dependency changes |
+| `dependency-review.yml` | pull request | Review dependency changes. Non-blocking because the dependency graph API returns 403 for this repository. |
 | `prune-issues.yml` | every 3 days, manual | Close stale security finding issues |
 
 `build-scan.yml` does not upload the built system. It reads the SBOM from a temporary file and scans that file. Issue reports run only on push and manual triggers, so pull requests do not create issues.
