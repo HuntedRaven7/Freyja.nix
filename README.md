@@ -12,8 +12,10 @@ modules/
   features/              one module per application or service
   attrs/                 bundles of other modules
   system/                boot, user, drivers, updates
-  hosts/Muramasa/        host preset and hardware configuration
+  hosts/Muramasa/        example hardware configuration for the host
 ```
+
+`hosts/` sits outside `modules/` because `import-tree` imports every `.nix` file under `modules/` as a flake module. A generated hardware configuration belongs in `hosts/`.
 
 Every module exports `flake.nixosModules.<name>`. The host composes those exports with `with self.nixosModules;`.
 
@@ -31,7 +33,7 @@ The flake is pure. The hardware configuration is committed under `modules/hosts/
 
 1. Boot the NixOS installer and mount your target filesystems.
 2. Generate the real hardware configuration with `nixos-generate-config --show-hardware-config`.
-3. Replace `modules/hosts/Muramasa/hardware-configuration.nix` with that output. The committed file is an example and does not describe your disks.
+3. Replace `hosts/Muramasa/hardware-configuration.nix` with that output. The committed file is an example and does not describe your disks.
 4. Install from your checkout with `nixos-install --flake .#Muramasa`.
 5. Enter the installed system with `nixos-enter` and set the account password with `passwd quinn`.
 

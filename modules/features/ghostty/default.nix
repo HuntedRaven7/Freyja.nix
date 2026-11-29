@@ -4,7 +4,6 @@
 
     xdg.configFile."ghostty/config".text = ''
       font-size = 12
-      theme = dark
     '';
   };
 }

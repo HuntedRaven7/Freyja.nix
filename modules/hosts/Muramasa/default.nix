@@ -12,7 +12,7 @@
       drivers
       workstation
       update
-      ./hardware-configuration.nix
+      ../../../hosts/Muramasa/hardware-configuration.nix
     ];
   };
 }
