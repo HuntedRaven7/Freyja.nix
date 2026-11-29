@@ -72,6 +72,8 @@ CI uses four labels.
 
 Ghostty, zsh, Neovim, git, lazygit, Mango WM from the `mangowm` input, the Quickshell package from the `quickshell` input, Waybar, wofi, wlogout, mpv, Chromium, OBS Studio, Steam, Tailscale, Docker, Lima, Flatpak via the `nix-flatpak` input with the Flathub and FlatPark remotes, and the latest NVIDIA production driver with open kernel modules.
 
+The gaming profile in `modules/attrs/gaming/default.nix` adds a Gamescope session, MangoHud, vkBasalt, Protontricks, SteamCMD, Wine with Winetricks, StreamController, and Steam controller support. It also opens the firewall for Steam remote play and LAN game transfers.
+
 Flatpak remotes and packages are declared in `modules/features/flatpak/default.nix`. FlatPark is a community remote used alongside Flathub.
 
 Quickshell is installed without a shell config. Add a QML config when you have one.

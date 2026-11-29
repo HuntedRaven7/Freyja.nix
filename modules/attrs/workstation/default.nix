@@ -6,7 +6,6 @@
       mpv
       chromium
       obs
-      steam
       gaming
       tailscale
       docker
