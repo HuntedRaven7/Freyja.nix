@@ -38,12 +38,6 @@ jobs:
           OUT=$(nix build .#nixosConfigurations.Muramasa.config.system.build.toplevel --no-link --print-out-paths)
           echo "TOPLEVEL=$OUT" >> "$GITHUB_ENV"
 
-      - name: Upload flake lock for bootstrap
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: flake-lock
-          path: flake.lock
-
       - name: Build SBOM
         run: nix run nixpkgs#sbomnix -- "$TOPLEVEL" --cdx "$RUNNER_TEMP/sbom.cdx.json" --csv /dev/null --spdx /dev/null
 
