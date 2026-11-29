@@ -21,7 +21,7 @@ Freyja.nix is a dendritic NixOS flake for one host, Muramasa, on nixpkgs unstabl
 - Pin every workflow `uses:` to a 40-character SHA. Do not use a tag.
 - Give every workflow a concurrency group keyed on workflow and ref with `cancel-in-progress: true`, so a new push stops the old run.
 - zizmor audits workflows in `check-quality.yml`. Keep it non-blocking until it stays clean, then make it required.
-- CI does not upload the built system. It scans the CycloneDX SBOM only.
+- CI does not upload the built system. It scans the CycloneDX SBOM of the NixOS closure only. Flatpaks are outside that SBOM and update weekly from their remotes unless pinned with a `commit` value.
 - Security issues use `security-summary`, `security-finding`, `security-keep`, and `security`. Add `security-keep` by hand only.
 - Do not commit `result`, `.direnv/`, `todo.md`, or `.audit/`.
 

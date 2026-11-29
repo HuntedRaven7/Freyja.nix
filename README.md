@@ -75,7 +75,7 @@ Ghostty, zsh, Neovim, git, lazygit, Mango WM from the `mangowm` input, the Quick
 
 The gaming profile in `modules/attrs/gaming/default.nix` adds a Gamescope session, MangoHud, vkBasalt, Protontricks, SteamCMD, Wine with Winetricks, StreamController, and Steam controller support. It also opens the firewall for Steam remote play and LAN game transfers.
 
-Flatpak remotes and packages are declared in `modules/features/flatpak/default.nix`. FlatPark is a community remote used alongside Flathub.
+Flatpak remotes and packages are declared in `modules/features/flatpak/default.nix`. FlatPark is a community remote used alongside Flathub. Flatpak applications live outside the Nix store, so they are not in the CycloneDX SBOM that Trivy scans. `nix-flatpak` updates them weekly from their remotes. To pin a Flatpak to a CI-verified revision, add a `commit` value to its entry in that module.
 
 Quickshell is installed without a shell config. Add a QML config when you have one.
 

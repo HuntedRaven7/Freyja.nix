@@ -20,6 +20,7 @@ The build workflow builds `nixosConfigurations.Muramasa.config.system.build.topl
 - `security-keep` means do not edit and do not close. `prune-issues.mjs` closes `security-finding` issues older than 3 days unless they carry that label.
 - The rolling `security-summary` issue stays open. Do not make the pruner close it.
 - Never add an artifact upload for the built system or the Nix store path.
+- The SBOM covers the NixOS closure only. Flatpaks are outside it; note that boundary when reporting scan coverage.
 
 ## Verify
 
