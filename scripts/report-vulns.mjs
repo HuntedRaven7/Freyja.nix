@@ -100,27 +100,35 @@ function linkToFinding(finding) {
 }
 
 function collectFindings(report) {
+  if (!Array.isArray(report.matches)) {
+    throw new Error('Expected Grype results with a matches array');
+  }
+
   const unique = new Map();
-  for (const result of report.results || []) {
-    for (const vulnerability of result.vulnerabilities || []) {
-      const finding = {
-        id: vulnerability.VulnerabilityID || 'UNKNOWN',
-        pkg: vulnerability.PkgName || 'unknown',
-        installed: vulnerability.InstalledVersion || '',
-        fixed: vulnerability.FixedVersion || '',
-        severity: vulnerability.Severity || 'UNKNOWN',
-        title: vulnerability.Title || '',
-        url: vulnerability.PrimaryURL || '',
-        description: vulnerability.Description || '',
-      };
-      unique.set(`${finding.id}:${finding.pkg}`, finding);
-    }
+  for (const match of report.matches) {
+    const vulnerability = match.vulnerability || {};
+    const artifact = match.artifact || {};
+    const fix = vulnerability.fix || {};
+    const related = (match.relatedVulnerabilities || [])[0] || {};
+    const description = vulnerability.description || related.description || '';
+    const finding = {
+      id: vulnerability.id || 'UNKNOWN',
+      pkg: artifact.name || 'unknown',
+      installed: artifact.version || '',
+      fixed: (fix.versions || []).join(', '),
+      severity: String(vulnerability.severity || 'UNKNOWN').toUpperCase(),
+      title: description,
+      url: (vulnerability.urls || [])[0] || vulnerability.dataSource || '',
+      description,
+    };
+    const key = `${finding.id}:${finding.pkg}`;
+    if (!unique.has(key)) unique.set(key, finding);
   }
   return [...unique.values()];
 }
 
 function buildSummary(findings) {
-  const counts = { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0, UNKNOWN: 0 };
+  const counts = { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0, NEGLIGIBLE: 0, UNKNOWN: 0 };
   for (const finding of findings) {
     const key = finding.severity in counts ? finding.severity : 'UNKNOWN';
     counts[key] += 1;
