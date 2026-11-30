@@ -6,6 +6,7 @@ NixOS flake for one machine, Muramasa. The module tree follows the dendritic pat
 
 ```text
 flake.nix
+docs/                    tooling, containers, deployment notes
 modules/
   parts.nix              supported systems
   sbom.nix               CycloneDX SBOM output for CI
@@ -50,7 +51,7 @@ A weekly workflow opens a pull request to update `flake.lock`. Renovate opens pu
 
 | Workflow | Trigger | Job |
 | --- | --- | --- |
-| `build-scan.yml` | push to main, pull request, manual | Build the system, generate a CycloneDX SBOM, scan it with Trivy, report findings as issues |
+| `build-scan.yml` | push to main, pull request, manual | Build the system, generate a CycloneDX SBOM, scan it with Grype and vulnxscan, report findings as issues |
 | `check-quality.yml` | push to main, pull request, manual | `nix flake check`, `alejandra --check`, pinned action check, non-blocking zizmor workflow audit |
 | `flake-update.yml` | weekly, manual | Open a pull request that updates `flake.lock` |
 | `dependency-review.yml` | pull request | Review dependency changes. Non-blocking because the dependency graph API returns 403 for this repository. |
@@ -69,15 +70,11 @@ CI uses four labels.
 
 `prune-issues.yml` closes `security-finding` issues older than 3 days unless they carry `security-keep`. The rolling summary stays open.
 
-## Included tooling
+## Documentation
 
-Ghostty, bash with Starship, Neovim, git, lazygit, Mango WM from the `mangowm` input, the Quickshell package from the `quickshell` input, Waybar, wofi, wlogout, mpv, Google Chrome, OBS Studio, Steam, Tailscale, Docker, Lima, Flatpak via the `nix-flatpak` input with the Flathub and FlatPark remotes, and the latest NVIDIA production driver with open kernel modules.
-
-The gaming profile in `modules/attrs/gaming/default.nix` adds a Gamescope session, MangoHud, vkBasalt, Protontricks, SteamCMD, Wine with Winetricks, StreamController, and Steam controller support. It also opens the firewall for Steam remote play and LAN game transfers.
-
-Flatpak remotes and packages are declared in `modules/features/flatpak/default.nix`. FlatPark is a community remote used alongside Flathub. Each app is pinned to an OSTree commit. `renovate.json` defines a custom manager that reads the ref URL beside each pin and opens a pull request when the remote commit changes. `nix-flatpak` does not auto-update pinned commits. Flatpak applications live outside the Nix store, so they are not in the CycloneDX SBOM that Trivy scans.
-
-Quickshell is installed without a shell config. Add a QML config when you have one.
+- [Installed tooling](docs/tooling.md) lists the applications and where each setting lives.
+- [Containers](docs/containers.md) explains how Docker and Podman run side by side.
+- [GitOps deployment](docs/gitops.md) explains how updates reach Muramasa and where the SHAs live.
 
 ## Agent support
 

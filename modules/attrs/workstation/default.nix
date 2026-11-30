@@ -9,6 +9,7 @@
       gaming
       tailscale
       docker
+      podman
       lima
       flatpak
     ];

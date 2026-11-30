@@ -1,8 +1,22 @@
-let
-  flakeUrl = "github:HuntedRaven7/Freyja.nix#Muramasa";
-in {
-  flake.nixosModules.update = {pkgs, ...}: {
+{
+  flake.nixosModules.update = {
+    pkgs,
+    self,
+    inputs,
+    ...
+  }: let
+    flakeUrl = "github:HuntedRaven7/Freyja.nix#Muramasa";
+    configRev =
+      if (self.rev or null) == null
+      then "unknown"
+      else self.rev;
+    inputRevs = builtins.mapAttrs (_name: input: input.rev or null) inputs;
+  in {
     environment.systemPackages = [pkgs.nixos-rebuild];
+
+    environment.etc."freyja/revision".text = "${configRev}\n";
+
+    environment.etc."freyja/inputs.json".text = builtins.toJSON inputRevs + "\n";
 
     systemd.services.freyja-update = {
       path = [pkgs.nix pkgs.nixos-rebuild];

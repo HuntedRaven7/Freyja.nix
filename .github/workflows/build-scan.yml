@@ -41,19 +41,14 @@ jobs:
       - name: Build SBOM
         run: nix run nixpkgs#sbomnix -- "$TOPLEVEL" --cdx "$RUNNER_TEMP/sbom.cdx.json" --csv /dev/null --spdx /dev/null
 
-      - name: Scan SBOM with Trivy
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          scan-type: sbom
-          scan-ref: ${{ runner.temp }}/sbom.cdx.json
-          format: json
-          output: trivy-results.json
-          exit-code: 0
-          ignore-unfixed: false
-          severity: CRITICAL,HIGH,MEDIUM,LOW
+      - name: Scan SBOM with Grype
+        run: nix run nixpkgs#grype -- sbom:"$RUNNER_TEMP/sbom.cdx.json" -o json > grype-results.json
+
+      - name: Scan Nix closure with vulnxscan
+        run: nix shell nixpkgs#sbomnix --command vulnxscan "$TOPLEVEL" --out "$RUNNER_TEMP/vulnxscan.csv"
 
       - name: Report vulnerabilities
         if: github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/report-vulns.mjs trivy-results.json
+        run: node scripts/report-vulns.mjs grype-results.json "$RUNNER_TEMP/vulnxscan.csv"
