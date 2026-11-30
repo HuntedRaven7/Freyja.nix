@@ -44,8 +44,11 @@ jobs:
       - name: Scan SBOM with Grype
         run: nix run nixpkgs#grype -- sbom:"$RUNNER_TEMP/sbom.cdx.json" -o json > grype-results.json
 
+      - name: Scan Nix closure with vulnxscan
+        run: nix shell nixpkgs#sbomnix --command vulnxscan "$TOPLEVEL" --out "$RUNNER_TEMP/vulnxscan.csv"
+
       - name: Report vulnerabilities
         if: github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/report-vulns.mjs grype-results.json
+        run: node scripts/report-vulns.mjs grype-results.json "$RUNNER_TEMP/vulnxscan.csv"

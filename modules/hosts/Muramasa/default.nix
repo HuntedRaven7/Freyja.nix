@@ -5,7 +5,7 @@
 }: {
   flake.nixosConfigurations.Muramasa = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
-    specialArgs = { inherit self inputs; };
+    specialArgs = {inherit self inputs;};
     modules = with self.nixosModules; [
       core
       user

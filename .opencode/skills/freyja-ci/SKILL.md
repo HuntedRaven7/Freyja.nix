@@ -7,7 +7,7 @@ Read `AGENTS.md`, `.github/workflows/build-scan.yml`, and `scripts/report-vulns.
 
 ## Data flow
 
-The build workflow builds `nixosConfigurations.Muramasa.config.system.build.toplevel`, then runs `sbomnix` directly against that store path to write a CycloneDX file to `$RUNNER_TEMP`. It scans that file with Grype and runs `scripts/report-vulns.mjs`, which reads Grype's `matches` array. The built system is never uploaded. Issue reporting runs on push and manual triggers only. Keep the job timeout so a slow SBOM step fails instead of hanging.
+The build workflow builds `nixosConfigurations.Muramasa.config.system.build.toplevel`, then runs `sbomnix` directly against that store path to write a CycloneDX file to `$RUNNER_TEMP`. It scans that file with Grype, then runs `vulnxscan` against the store path for Nix-aware matching and patch filtering. `scripts/report-vulns.mjs` merges Grype's `matches` array with the vulnxscan CSV. The built system is never uploaded. Issue reporting runs on push and manual triggers only. Keep the job timeout so a slow SBOM step fails instead of hanging.
 
 ## Rules
 

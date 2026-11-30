@@ -51,7 +51,7 @@ A weekly workflow opens a pull request to update `flake.lock`. Renovate opens pu
 
 | Workflow | Trigger | Job |
 | --- | --- | --- |
-| `build-scan.yml` | push to main, pull request, manual | Build the system, generate a CycloneDX SBOM, scan it with Grype, report findings as issues |
+| `build-scan.yml` | push to main, pull request, manual | Build the system, generate a CycloneDX SBOM, scan it with Grype and vulnxscan, report findings as issues |
 | `check-quality.yml` | push to main, pull request, manual | `nix flake check`, `alejandra --check`, pinned action check, non-blocking zizmor workflow audit |
 | `flake-update.yml` | weekly, manual | Open a pull request that updates `flake.lock` |
 | `dependency-review.yml` | pull request | Review dependency changes. Non-blocking because the dependency graph API returns 403 for this repository. |

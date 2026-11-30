@@ -7,7 +7,8 @@ if (!token) fail('GITHUB_TOKEN is required');
 if (!repo) fail('GITHUB_REPOSITORY is required');
 
 const reportPath = process.argv[2];
-if (!reportPath) fail('Usage: node scripts/report-vulns.mjs <trivy-results.json>');
+const vulnxscanPath = process.argv[3];
+if (!reportPath) fail('Usage: node scripts/report-vulns.mjs <grype-results.json> [vulnxscan.csv]');
 
 const apiBase = process.env.GITHUB_API_URL || 'https://api.github.com';
 const sha = process.env.GITHUB_SHA || 'unknown';
@@ -125,6 +126,83 @@ function collectFindings(report) {
     if (!unique.has(key)) unique.set(key, finding);
   }
   return [...unique.values()];
+}
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i += 1) {
+    const char = text[i];
+    if (quoted) {
+      if (char === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          quoted = false;
+        }
+      } else {
+        field += char;
+      }
+    } else if (char === '"') {
+      quoted = true;
+    } else if (char === ',') {
+      row.push(field);
+      field = '';
+    } else if (char === '\n') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else if (char !== '\r') {
+      field += char;
+    }
+  }
+  if (field || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+
+  const headers = rows.shift() || [];
+  return rows.map((values) => Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ''])));
+}
+
+function normalizeSeverity(value) {
+  const raw = String(value || '').trim();
+  const upper = raw.toUpperCase();
+  if (['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'NEGLIGIBLE', 'UNKNOWN'].includes(upper)) return upper;
+
+  const score = Number.parseFloat(raw);
+  if (Number.isNaN(score)) return 'UNKNOWN';
+  if (score >= 9) return 'CRITICAL';
+  if (score >= 7) return 'HIGH';
+  if (score >= 4) return 'MEDIUM';
+  if (score > 0) return 'LOW';
+  return 'UNKNOWN';
+}
+
+function collectVulnxscanFindings(text) {
+  const findings = [];
+  for (const row of parseCsv(text)) {
+    if (String(row.whitelist || '').toLowerCase() === 'true') continue;
+    const id = row.vuln_id || 'UNKNOWN';
+    const pkg = row.package || 'unknown';
+    const description = row.description || '';
+    findings.push({
+      id,
+      pkg,
+      installed: row.version || row.version_local || '',
+      fixed: row.fix_versions || '',
+      severity: normalizeSeverity(row.severity),
+      title: description,
+      url: row.url || '',
+      description,
+    });
+  }
+  return findings;
 }
 
 function buildSummary(findings) {
@@ -267,10 +345,26 @@ async function main() {
   try {
     report = JSON.parse(readFileSync(reportPath, 'utf8'));
   } catch (error) {
-    throw new Error(`Could not read Trivy results from ${reportPath}: ${error.message}`);
+    throw new Error(`Could not read Grype results from ${reportPath}: ${error.message}`);
   }
 
-  const findings = collectFindings(report);
+  const findingsByKey = new Map();
+  for (const finding of collectFindings(report)) {
+    findingsByKey.set(`${finding.id}:${finding.pkg}`, finding);
+  }
+  if (vulnxscanPath) {
+    let csv;
+    try {
+      csv = readFileSync(vulnxscanPath, 'utf8');
+    } catch (error) {
+      throw new Error(`Could not read vulnxscan results from ${vulnxscanPath}: ${error.message}`);
+    }
+    for (const finding of collectVulnxscanFindings(csv)) {
+      const key = `${finding.id}:${finding.pkg}`;
+      if (!findingsByKey.has(key)) findingsByKey.set(key, finding);
+    }
+  }
+  const findings = [...findingsByKey.values()];
   await ensureLabels();
 
   const [summaryIssues, findingIssues] = await Promise.all([
